@@ -12,7 +12,7 @@
 #       run:
 #         working-directory: .
 #     env:
-#       DJANGO_SECRET_KEY: 54g6s%qjfnhbpw0zeoei=$!her*y(p%!&84rs$4l85io
+#       DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
 #       POSTGRES_DB: DB2
 #       POSTGRES_PASSWORD: postgres
 #       POSTGRES_USER: postgres
