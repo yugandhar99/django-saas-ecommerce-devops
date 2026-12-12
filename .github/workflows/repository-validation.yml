@@ -1,0 +1,27 @@
+name: Repository source validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  syntax:
+    name: Python syntax check (not full Django integration tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Compile Python sources without cloud access
+        run: python -m compileall -q apps multitenantsaas
+      - name: Confirm inactive YAML workflows were archived
+        run: |
+          for name in deploy.yaml test-django.yaml terraform-aws-ec2-4.yaml terraform-rds-postgres.yaml; do
+            test ! -f ".github/workflows/$name"
+            test -f "docs/archived-workflows/$name"
+          done
